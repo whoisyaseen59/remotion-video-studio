@@ -48,7 +48,7 @@ jobs:
             exit 0
           fi
 
-          git push --force-with-lease origin HEAD:automation/upstream-sync
+          git push --force origin HEAD:automation/upstream-sync
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Create or update synchronization pull request
