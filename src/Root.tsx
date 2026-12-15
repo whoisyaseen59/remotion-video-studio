@@ -1,4 +1,5 @@
 import React from 'react';
+import { DarulYaseenIntro } from './darul-yaseen/DarulYaseenIntro';
 import { CalculateMetadataFunction, Composition } from 'remotion';
 import { z } from 'zod';
 import { DEFAULT_SITBAI_CONFIG } from './humanized/default-sitbai-config';
@@ -36,6 +37,14 @@ function makeMeta(
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="DarulYaseenIntro16x9"
+        component={DarulYaseenIntro}
+        durationInFrames={900}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="SitbaiDmsProgram1x1"
         component={SitbaiDmsVideo}

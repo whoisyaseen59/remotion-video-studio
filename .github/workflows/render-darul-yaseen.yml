@@ -1,0 +1,51 @@
+name: Render Darul Yaseen Intro
+
+on:
+  push:
+    branches:
+      - feature/darul-yaseen-intro-16x9
+    paths:
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/render-darul-yaseen.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: darul-yaseen-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render 30-second 16:9 intro
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Remotion browser
+        run: npx remotion browser install
+
+      - name: Render MP4
+        run: npx remotion render src/index.ts DarulYaseenIntro16x9 output/darul-yaseen-intro-16x9.mp4 --codec=h264
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: darul-yaseen-intro-16x9
+          path: output/darul-yaseen-intro-16x9.mp4
+          if-no-files-found: error
+          retention-days: 14
