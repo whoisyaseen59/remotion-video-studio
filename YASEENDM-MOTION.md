@@ -17,3 +17,14 @@ Component references:
 - https://21st.dev/@abushaidislam7/components/orbiting-circles
 - https://dev.21st.dev/@dharunkumar290/components/feature-bento
 - https://mcp.21st.dev/@dhileepkumargm/components/terminal-bento-grid
+
+## Approved light portfolio edit
+
+This final pass uses the previous private centered master for the middle scenes and soundtrack. Keep both MP4s outside the public repository. Use Node 24, FFmpeg with libx264, ffprobe, and the Inter and Caveat fonts.
+
+```bash
+npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
+bash scripts/render-centered-portfolio.sh ../YaseenDM_Portfolio_Light_Centered_Larger_FINAL.mp4 ../YaseenDM_Light_Portfolio_Motion.mp4
+```
+
+The script renders 79 opening frames and 70 closing frames with a single centered cutout. It retains frames 79 through 1061 of the previous master, removes the top progress strip and copies the audio. Output is 1132 frames at 24 fps. Use a fresh output path. The original Remotion studio composition remains available separately.

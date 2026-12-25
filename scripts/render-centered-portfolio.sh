@@ -1,26 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Rebuild the light portfolio opening/closing from clean layers.
-# Usage: scripts/render-centered-portfolio.sh BASE_VIDEO OUTPUT_VIDEO
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BASE_VIDEO="${1:?Provide the base 47-second light portfolio video}"
-OUTPUT_VIDEO="${2:?Provide the output MP4 path}"
-TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TMP_DIR"' EXIT
+BASE_VIDEO="${1:?Supply the previous light centered larger MP4}"
+OUTPUT_VIDEO="${2:?Supply a new output MP4 path}"
+spec="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of csv=p=0 "$BASE_VIDEO")"
+if [[ "$spec" != "1280,720,24/1,1129" ]]; then
+  echo "Expected 1280x720, 24 fps, 1129 frames in the previous centered master. Got $spec" >&2
+  exit 1
+fi
 
-cairosvg "$ROOT_DIR/public/yaseen-motion/hero-clean.svg" -o "$TMP_DIR/hero.png"
-cairosvg "$ROOT_DIR/public/yaseen-motion/close-clean.svg" -o "$TMP_DIR/close.png"
-convert "$ROOT_DIR/public/yaseen-motion/portrait-cutout.webp" -resize 650x650 "$TMP_DIR/portrait650.png"
-convert "$ROOT_DIR/public/yaseen-motion/portrait-cutout.webp" -resize 600x600 "$TMP_DIR/portrait600.png"
-convert "$TMP_DIR/close.png" "$TMP_DIR/portrait600.png" -geometry +340+0 -composite "$TMP_DIR/close-center.png"
+# Replace both portrait scenes completely. Frame 78 contains the stale portrait.
+node "$ROOT_DIR/scripts/portrait-motion.cjs" | ffmpeg -n -v error \
+  -f rawvideo -pix_fmt rgba -s 1280x720 -framerate 24 -i pipe:0 -i "$BASE_VIDEO" \
+  -filter_complex "[0:v]format=yuv420p,setsar=1,split=2[a][b];[a]trim=end_frame=79,setpts=N/(24*TB)[i];[1:v]trim=start_frame=79:end_frame=1062,crop=1280:716:0:4,scale=1280:720,setsar=1,setpts=N/(24*TB)[m];[b]trim=start_frame=79,setpts=N/(24*TB)[e];[i][m][e]concat=n=3:v=1:a=0[v]" \
+  -map '[v]' -map 1:a -c:a copy -c:v libx264 -threads 6 -crf 16 -preset veryfast \
+  -r 24 -pix_fmt yuv420p -movflags +faststart "$OUTPUT_VIDEO"
 
-ffmpeg -y -hide_banner -loglevel error -i "$BASE_VIDEO" \
-  -loop 1 -framerate 24 -i "$TMP_DIR/hero.png" \
-  -loop 1 -framerate 24 -i "$TMP_DIR/portrait650.png" \
-  -loop 1 -framerate 24 -i "$TMP_DIR/close-center.png" \
-  -filter_complex "[1:v]trim=end_frame=78,setpts=PTS-STARTPTS[bg];[2:v]trim=end_frame=78,setpts=PTS-STARTPTS,format=rgba,fade=t=in:st=0.25:d=0.7:alpha=1[p];[bg][p]overlay=x=315:y='55+60*max(0\\,1-t/1.2)':eval=frame,zoompan=z='1+on*0.00020':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=1280x720:fps=24[intro];[0:v]trim=start_frame=78:end_frame=1064,setpts=PTS-STARTPTS[mid];[3:v]trim=end_frame=69,zoompan=z='1.02-on*0.00028':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=1280x720:fps=24[end];[intro][mid][end]concat=n=3:v=1:a=0,format=yuv420p[v]" \
-  -map '[v]' -map 0:a -c:v libx264 -preset veryfast -crf 18 \
-  -pix_fmt yuv420p -c:a copy -shortest "$OUTPUT_VIDEO"
-
-ffmpeg -v error -i "$OUTPUT_VIDEO" -f null -
+ffmpeg -v error -xerror -i "$OUTPUT_VIDEO" -f null -
