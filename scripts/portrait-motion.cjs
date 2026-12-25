@@ -1,6 +1,5 @@
-// node scripts/portrait-motion.cjs > frames.rgba (1280x720 at 24 fps)
-const {createCanvas,loadImage}=require('@napi-rs/canvas');
-const {once}=require('events');
+// Shared drawing surface for the opening and closing scenes.
+const {createCanvas}=require('@napi-rs/canvas');
 const canvas=createCanvas(1280,720), c=canvas.getContext('2d');
 const ink='#1b1131', violet='#6731d4';
 const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>1-(1-clamp(x))**4;
@@ -42,8 +41,8 @@ function draw(photo,f,end){
  c.drawImage(photo,640-w/2,728-w+730*(1-show),w,w);
  const y=485+42*(1-enter);
  if(!end){
-  text('Hi, I’m',174,y-54,121,51,violet,enter,'700 Caveat');
-  text('YaseenDM',174,y+4,257,51,ink,enter);
+  text('Hi, I am',180,y-97,147,51,violet,enter,'700 Caveat');
+  text('Muhammad',184,y-41,289,48,ink,enter);text('Yaseen',184,y+12,183,53,ink,enter);
   text('Digital marketer',1101,y-32,258,32,ink,enter,'700 Inter');
   text('& entrepreneur',1101,y+9,241,32,violet,enter,'700 Inter');
  }else{
@@ -58,12 +57,5 @@ function draw(photo,f,end){
  const pen=ease((t-1.08)/.54);
  c.beginPath();for(let j=0;j<=180*pen;j++) c.lineTo(85+j,y+34-7*Math.sin(j/78));
  c.strokeStyle=violet;c.lineWidth=3;c.stroke();
- if(!end && f>71){c.fillStyle='rgba(178,141,237,'+clamp((f-71)/8)**2+')';c.fillRect(0,0,1280,720)}
 }
-(async()=>{
- const photo=await loadImage(__dirname+'/../public/yaseen-motion/portrait-cutout.webp');
- for(const end of [false,true])for(let f=0;f<(end?70:79);f++){
-  draw(photo,f,end);
-  if(!process.stdout.write(canvas.data()))await once(process.stdout,'drain');
- }
-})();
+module.exports={draw,canvas,c};

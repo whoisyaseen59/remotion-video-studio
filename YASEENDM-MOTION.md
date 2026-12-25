@@ -18,13 +18,24 @@ Component references:
 - https://dev.21st.dev/@dharunkumar290/components/feature-bento
 - https://mcp.21st.dev/@dhileepkumargm/components/terminal-bento-grid
 
-## Approved light portfolio edit
+## Muhammad Yaseen light portfolio
 
-This final pass uses the previous private centered master for the middle scenes and soundtrack. Keep both MP4s outside the public repository. Use Node 24, FFmpeg with libx264, ffprobe, and the Inter and Caveat fonts.
+Use this command for the current 15-scene version. It renders every frame directly from the local portrait, text and vector artwork. The earlier studio composition above remains available separately.
+
+Requirements include Node 24, bash, FFmpeg with libx264, ffprobe, Inter and Caveat fonts. Install the drawing dependency without changing the studio lockfile.
 
 ```bash
 npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
-bash scripts/render-centered-portfolio.sh ../YaseenDM_Portfolio_Light_Centered_Larger_FINAL.mp4 ../YaseenDM_Light_Portfolio_Motion.mp4
+bash scripts/render-centered-portfolio.sh - ../silent-preview.mp4
+bash scripts/render-centered-portfolio.sh ../YaseenDM_Light_Portfolio_Motion.mp4 ../YaseenDM_Muhammad_Yaseen_Portfolio.mp4
 ```
 
-The script renders 79 opening frames and 70 closing frames with a single centered cutout. It retains frames 79 through 1061 of the previous master, removes the top progress strip and copies the audio. Output is 1132 frames at 24 fps. Use a fresh output path. The original Remotion studio composition remains available separately.
+The first command after installation renders with silence. The second uses only the previous MP4's audio. Keep the private audio and output files outside the public repository. Use fresh output paths.
+
+Edit the greeting and closing in scripts/portrait-motion.cjs. Edit the names, sample campaign and scene boundaries in scripts/portfolio-story.cjs. The story follows attention (clicks), interest (ventures and channels), desire (a sample lesson booking and follow-up), and action (visit the website). The venture marks are decorative graphics. The A/B test and funnel are illustrative.
+
+Output is 1280 × 720 at 24 fps with 1132 frames. The script checks the frame count and decodes the finished video. To review one frame per scene:
+
+```bash
+node scripts/portfolio-story.cjs --preview | ffmpeg -f rawvideo -pix_fmt rgba -s 1280x720 -i - -vf 'scale=384:216,tile=3x5' -frames:v 1 ../scene-review.png
+```

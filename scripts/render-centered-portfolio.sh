@@ -1,20 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BASE_VIDEO="${1:?Supply the previous light centered larger MP4}"
-OUTPUT_VIDEO="${2:?Supply a new output MP4 path}"
-spec="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of csv=p=0 "$BASE_VIDEO")"
-if [[ "$spec" != "1280,720,24/1,1129" ]]; then
-  echo "Expected 1280x720, 24 fps, 1129 frames in the previous centered master. Got $spec" >&2
-  exit 1
+AUDIO="${1:?Supply an authorized soundtrack or the previous master, or - for silence}"
+OUTPUT="${2:?Provide a new MP4 path}"
+audio_args=(-f lavfi -i anullsrc=r=48000:cl=stereo)
+if [[ "$AUDIO" != "-" ]]; then
+  audio_args=(-i "$AUDIO")
 fi
-
-# Replace both portrait scenes completely. Frame 78 contains the stale portrait.
-node "$ROOT_DIR/scripts/portrait-motion.cjs" | ffmpeg -n -v error \
-  -f rawvideo -pix_fmt rgba -s 1280x720 -framerate 24 -i pipe:0 -i "$BASE_VIDEO" \
-  -filter_complex "[0:v]format=yuv420p,setsar=1,split=2[a][b];[a]trim=end_frame=79,setpts=N/(24*TB)[i];[1:v]trim=start_frame=79:end_frame=1062,crop=1280:716:0:4,scale=1280:720,setsar=1,setpts=N/(24*TB)[m];[b]trim=start_frame=79,setpts=N/(24*TB)[e];[i][m][e]concat=n=3:v=1:a=0[v]" \
-  -map '[v]' -map 1:a -c:a copy -c:v libx264 -threads 6 -crf 16 -preset veryfast \
-  -r 24 -pix_fmt yuv420p -movflags +faststart "$OUTPUT_VIDEO"
-
-ffmpeg -v error -xerror -i "$OUTPUT_VIDEO" -f null -
+codec=(-c:a aac -b:a 192k)
+if [[ "$AUDIO" != "-" && "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$AUDIO")" == aac ]]; then
+  codec=(-c:a copy)
+fi
+node "$ROOT_DIR/scripts/portfolio-story.cjs" | ffmpeg -n -v error \
+ -f rawvideo -pix_fmt rgba -s 1280x720 -framerate 24 -i pipe:0 "${audio_args[@]}" \
+ -map 0:v -map 1:a:0 "${codec[@]}" -c:v libx264 -threads 6 -crf 16 -preset veryfast \
+ -t 47.166667 -pix_fmt yuv420p -movflags +faststart "$OUTPUT"
+ffmpeg -v error -xerror -i "$OUTPUT" -f null -
+test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$OUTPUT")" = 1132
