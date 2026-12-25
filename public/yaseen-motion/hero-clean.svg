@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+ <defs><radialGradient id="bg"><stop stop-color="#e8d8fa"/><stop offset=".65" stop-color="#f7f4fb"/><stop offset="1" stop-color="#fff"/></radialGradient><linearGradient id="line"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#b78bf3"/></linearGradient></defs>
+ <rect width="1280" height="720" fill="url(#bg)"/><circle cx="680" cy="350" r="310" fill="#c69af1" opacity=".12"/>
+ <text x="48" y="43" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1b1530">Yaseen<tspan fill="#6d28d9">DM</tspan></text>
+ <text x="1230" y="42" font-family="DejaVu Sans" font-size="14" fill="#625979" text-anchor="end">yaseendm.site</text>
+ <text x="640" y="235" font-family="DejaVu Sans" font-size="190" font-weight="bold" fill="#6d28d9" opacity=".10" text-anchor="middle">YASEEN</text>
+ <text x="640" y="415" font-family="DejaVu Sans" font-size="190" font-weight="bold" fill="#6d28d9" opacity=".10" text-anchor="middle">DM</text>
+ <text x="52" y="514" font-family="DejaVu Sans" font-size="13" font-weight="bold" letter-spacing="1" fill="#55427d">DIGITAL MARKETER</text>
+ <text x="52" y="537" font-family="DejaVu Sans" font-size="13" font-weight="bold" letter-spacing="1" fill="#55427d">&amp; ENTREPRENEUR</text>
+ <text x="52" y="606" font-family="DejaVu Sans" font-size="50" font-weight="bold" fill="#1b1530">Yaseen</text>
+ <text x="52" y="659" font-family="DejaVu Sans" font-size="50" font-weight="bold" fill="#6d28d9">DM</text>
+ <rect x="997" y="631" width="236" height="47" rx="24" fill="#f0e8fa" stroke="#cbb0e8"/>
+ <text x="1115" y="660" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#302044" text-anchor="middle">CEO · Multiple startups</text>
+ <rect y="716" width="1280" height="4" fill="url(#line)"/>
+</svg>

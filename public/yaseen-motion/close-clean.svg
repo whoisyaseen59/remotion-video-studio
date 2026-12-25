@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+ <defs><radialGradient id="bg"><stop stop-color="#ddc6f8"/><stop offset=".65" stop-color="#f7f4fb"/><stop offset="1" stop-color="#fff"/></radialGradient></defs>
+ <rect width="1280" height="720" fill="url(#bg)"/><circle cx="640" cy="350" r="320" fill="#bc8fee" opacity=".13"/>
+ <text x="48" y="43" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#1b1530">Yaseen<tspan fill="#6d28d9">DM</tspan></text>
+ <text x="1230" y="42" font-family="DejaVu Sans" font-size="14" fill="#625979" text-anchor="end">yaseendm.site</text>
+ <text x="640" y="250" font-family="DejaVu Sans" font-size="174" font-weight="bold" fill="#6d28d9" opacity=".11" text-anchor="middle">LET'S BUILD</text>
+ <rect x="340" y="638" width="600" height="70" rx="35" fill="#271340"/>
+ <text x="640" y="683" font-family="DejaVu Sans" font-size="31" font-weight="bold" fill="white" text-anchor="middle">Let's grow together.  →</text>
+ <text x="640" y="620" font-family="DejaVu Sans" font-size="17" fill="#45335e" text-anchor="middle">yaseendm.site</text>
+</svg>
