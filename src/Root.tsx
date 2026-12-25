@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalculateMetadataFunction, Composition } from 'remotion';
 import { z } from 'zod';
+import { YaseenMotionPortfolio, MOTION_FRAMES } from './YaseenMotionPortfolio';
 import { DEFAULT_SITBAI_CONFIG } from './humanized/default-sitbai-config';
 import { HumanizedCourseVideo } from './humanized/HumanizedCourseVideo';
 import { DMS_FPS, DMS_TOTAL_FRAMES, SitbaiDmsVideo } from './dms/SitbaiDmsVideo';
@@ -36,6 +37,7 @@ function makeMeta(
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="YaseenDMMotionPortfolio" component={YaseenMotionPortfolio} durationInFrames={MOTION_FRAMES} fps={30} width={1280} height={720} defaultProps={{withSoundtrack:false}} />
       <Composition
         id="SitbaiDmsProgram1x1"
         component={SitbaiDmsVideo}
