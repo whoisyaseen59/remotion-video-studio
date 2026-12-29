@@ -3,7 +3,7 @@ const {draw,canvas,c}=require('./portrait-motion.cjs');
 const {loadImage}=require('@napi-rs/canvas');
 const {once}=require('node:events');
 const ink='#1b1131',purple='#662cd5',muted='#554571',white='#ffffff',pale='#ede4ff',border='#d6c6f6';
-const cut=[0,79,150,240,325,395,465,535,605,675,745,815,905,990,1062,1132];
+const sections=require('../portfolio/sections.json');
 const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>1-(1-clamp(n))**4;
 let f,t;
 function label(str,x,y,s,color=ink,align='left',weight=750,width=1160){
@@ -128,8 +128,12 @@ function story(i){
 async function main(){
  const photo=await loadImage(__dirname+'/../public/yaseen-motion/portrait-cutout.webp');
  const preview=process.argv.includes('--preview');
- for(let i=0;i<cut.length-1;i++){
-  let n=cut[i+1]-cut[i];
+ const arg=process.argv.indexOf("--section");
+ const selected=arg<0 ? -1 : sections.findIndex(s=>s.name===process.argv[arg+1]);
+ if(arg>=0 && selected<0)throw Error("Unknown section. See portfolio/sections.json");
+ for(let i=0;i<sections.length;i++){
+  if(selected>=0 && i!==selected)continue;
+  let n=sections[i].frames;
   for(f=0;f<n;f++){
    if(preview&&f!==Math.floor(n*.72))continue;
    t=f/n;c.save();

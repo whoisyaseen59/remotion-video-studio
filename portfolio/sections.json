@@ -1,0 +1,77 @@
+[
+  {
+    "name": "introduction",
+    "start": 0,
+    "frames": 79
+  },
+  {
+    "name": "clicks",
+    "start": 79,
+    "frames": 71
+  },
+  {
+    "name": "startups",
+    "start": 150,
+    "frames": 90
+  },
+  {
+    "name": "ventures",
+    "start": 240,
+    "frames": 85
+  },
+  {
+    "name": "search",
+    "start": 325,
+    "frames": 70
+  },
+  {
+    "name": "channels",
+    "start": 395,
+    "frames": 70
+  },
+  {
+    "name": "ad",
+    "start": 465,
+    "frames": 70
+  },
+  {
+    "name": "booking-test",
+    "start": 535,
+    "frames": 70
+  },
+  {
+    "name": "calendar",
+    "start": 605,
+    "frames": 70
+  },
+  {
+    "name": "follow-up",
+    "start": 675,
+    "frames": 70
+  },
+  {
+    "name": "funnel",
+    "start": 745,
+    "frames": 70
+  },
+  {
+    "name": "diagnosis",
+    "start": 815,
+    "frames": 90
+  },
+  {
+    "name": "weekly-review",
+    "start": 905,
+    "frames": 85
+  },
+  {
+    "name": "contact",
+    "start": 990,
+    "frames": 72
+  },
+  {
+    "name": "closing",
+    "start": 1062,
+    "frames": 70
+  }
+]
