@@ -1,4 +1,5 @@
 import React from 'react';
+import { DarulYaseenIntro } from './darul-yaseen/DarulYaseenIntro';
 import { CalculateMetadataFunction, Composition } from 'remotion';
 import { z } from 'zod';
 import { YaseenMotionPortfolio, MOTION_FRAMES } from './YaseenMotionPortfolio';
@@ -38,6 +39,14 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition id="YaseenDMMotionPortfolio" component={YaseenMotionPortfolio} durationInFrames={MOTION_FRAMES} fps={30} width={1280} height={720} defaultProps={{withSoundtrack:false}} />
+      <Composition
+        id="DarulYaseenIntro16x9"
+        component={DarulYaseenIntro}
+        durationInFrames={900}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="SitbaiDmsProgram1x1"
         component={SitbaiDmsVideo}
